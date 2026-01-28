@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EARTHICAN</title>
+    <meta
+      name="description"
+      content="EARTHICAN partners with local nonprofits to make it easier for individuals to engage, volunteer, and support causes that matter—building more connected, caring communities."
+    />
+
+    <!-- Open Graph (nice previews when shared) -->
+    <meta property="og:title" content="EARTHICAN" />
+    <meta
+      property="og:description"
+      content="Partnering with local nonprofits to help people engage, volunteer, and support causes that matter."
+    />
+    <meta property="og:type" content="website" />
+
+    <style>
+      :root{
+        --bg: #0b1220;
+        --card: rgba(255,255,255,.06);
+        --card2: rgba(255,255,255,.09);
+        --text: rgba(255,255,255,.92);
+        --muted: rgba(255,255,255,.72);
+        --line: rgba(255,255,255,.14);
+        --accent: #74f3c8;
+        --accent2:#7aa7ff;
+        --shadow: 0 12px 40px rgba(0,0,0,.35);
+        --radius: 22px;
+        --max: 1100px;
+      }
+
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body{
+        margin:0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+        color: var(--text);
+        background:
+          radial-gradient(900px 600px at 15% 10%, rgba(122,167,255,.22), transparent 60%),
+          radial-gradient(900px 600px at 85% 20%, rgba(116,243,200,.18), transparent 55%),
+          radial-gradient(1200px 800px at 50% 100%, rgba(255,255,255,.06), transparent 60%),
+          var(--bg);
+        line-height: 1.5;
+      }
+
+      a{ color: inherit; text-decoration: none; }
+      .wrap{ max-width: var(--max); margin: 0 auto; padding: 22px; }
+
+      /* Header */
+      header{
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        backdrop-filter: blur(12px);
+        background: rgba(11,18,32,.55);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav{
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap: 14px;
+      }
+      .brand{
+        display:flex;
+        align-items:center;
+        gap: 12px;
+        font-weight: 800;
+        letter-spacing: .08em;
+      }
+      .logo{
+        width: 40px; height: 40px;
+        border-radius: 14px;
+        background:
+          radial-gradient(circle at 30% 30%, rgba(116,243,200,.95), transparent 55%),
+          radial-gradient(circle at 70% 65%, rgba(122,167,255,.9), transparent 55%),
+          rgba(255,255,255,.08);
+        box-shadow: var(--shadow);
+        border: 1px solid rgba(255,255,255,.18);
+      }
+      .links{
+        display:flex;
+        gap: 14px;
+        align-items:center;
+      }
+      .links a{
+        padding: 10px 12px;
+        border-radius: 999px;
+        color: var(--muted);
+        border: 1px solid transparent;
+      }
+      .links a:hover{
+        color: var(--text);
+        border-color: rgba(255,255,255,.14);
+        background: rgba(255,255,255,.05);
+      }
+      .btn{
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+        gap: 10px;
+        padding: 12px 16px;
+        border-radius: 999px;
+        font-weight: 700;
+        border: 1px solid rgba(255,255,255,.14);
+        background: linear-gradient(135deg, rgba(116,243,200,.18), rgba(122,167,255,.15));
+        box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      }
+      .btn:hover{ transform: translateY(-1px); }
+      .btn:active{ transform: translateY(0px); }
+
+      /* Hero */
+      .hero{
+        padding: 70px 0 28px;
+      }
+      .hero-grid{
+        display:grid;
+        grid-template-columns: 1.1fr .9fr;
+        gap: 18px;
+        align-items: stretch;
+      }
+      .card{
+        border-radius: var(--radius);
+        background: var(--card);
+        border: 1px solid rgba(255,255,255,.12);
+        box-shadow: var(--shadow);
+      }
+      .hero-left{ padding: 34px; }
+      .kicker{
+        display:inline-flex;
+        gap: 10px;
+        align-items:center;
+        padding: 8px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(255,255,255,.14);
+        background: rgba(255,255,255,.04);
+        color: var(--muted);
+        font-weight: 650;
+        font-size: 14px;
+      }
+      .dot{
+        width: 10px; height: 10px; border-radius: 999px;
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+        box-shadow: 0 0 0 6px rgba(116,243,200,.10);
+      }
+      h1{
+        margin: 14px 0 10px;
+        font-size: clamp(34px, 4.6vw, 52px);
+        line-height: 1.06;
+        letter-spacing: -0.02em;
+      }
+      .lead{
+        color: var(--muted);
+        font-size: 18px;
+        max-width: 56ch;
+      }
+      .hero-actions{
+        display:flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 18px;
+      }
+      .ghost{
+        background: rgba(255,255,255,.04);
+      }
+
+      .hero-right{
+        padding: 18px;
+        display:flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .mini{
+        padding: 18px;
+        border-radius: var(--radius);
+        background: var(--card2);
+        border: 1px solid rgba(255,255,255,.12);
+      }
+      .mini h3{ margin: 0 0 8px; font-size: 16px; }
+      .mini p{ margin: 0; color: var(--muted); font-size: 14px; }
+      .stat{
+        display:flex;
+        gap: 12px;
+        align-items:flex-start;
+      }
+      .badge{
+        width: 40px; height: 40px;
+        border-radius: 14px;
+        border: 1px solid rgba(255,255,255,.16);
+        background: rgba(255,255,255,.06);
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        font-weight: 900;
+        color: rgba(255,255,255,.9);
+      }
+
+      /* Sections */
+      section{ padding: 34px 0; }
+      .section-head{
+        display:flex;
+        align-items:flex-end;
+        justify-content:space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .section-head h2{
+        margin:0;
+        font-size: 24px;
+        letter-spacing: -0.01em;
+      }
+      .section-head p{
+        margin:0;
+        color: var(--muted);
+        max-width: 62ch;
+        font-size: 14px;
+      }
+
+      .grid3{
+        display:grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+      .tile{
+        padding: 18px;
+        border-radius: var(--radius);
+        background: var(--card);
+        border: 1px solid rgba(255,255,255,.12);
+      }
+      .tile h3{ margin: 0 0 8px; font-size: 16px; }
+      .tile p{ margin: 0; color: var(--muted); font-size: 14px; }
+
+      /* Contact */
+      .contact{
+        display:grid;
+        grid-template-columns: .9fr 1.1fr;
+        gap: 14px;
+        align-items: start;
+      }
+      form{
+        padding: 18px;
+        border-radius: var(--radius);
+        background: var(--card);
+        border: 1px solid rgba(255,255,255,.12);
+      }
+      label{
+        display:block;
+        font-size: 13px;
+        color: var(--muted);
+        margin: 12px 0 6px;
+      }
+      input, textarea{
+        width: 100%;
+        padding: 12px 12px;
+        border-radius: 14px;
+        border: 1px solid rgba(255,255,255,.14);
+        background: rgba(255,255,255,.04);
+        color: var(--text);
+        outline: none;
+      }
+      input:focus, textarea:focus{
+        border-color: rgba(116,243,200,.55);
+        box-shadow: 0 0 0 4px rgba(116,243,200,.12);
+      }
+      textarea{ min-height: 140px; resize: vertical; }
+      .form-row{
+        display:grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .hint{
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 10px;
+      }
+      .status{
+        margin-top: 10px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .footer{
+        padding: 24px 0 40px;
+        color: rgba(255,255,255,.55);
+        font-size: 13px;
+        border-top: 1px solid var(--line);
+        margin-top: 18px;
+      }
+
+      /* Responsive */
+      @media (max-width: 920px){
+        .hero-grid{ grid-template-columns: 1fr; }
+        .contact{ grid-template-columns: 1fr; }
+      }
+      @media (max-width: 640px){
+        .links{ display:none; }
+        .hero-left{ padding: 24px; }
+        .form-row{ grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="#top" aria-label="EARTHICAN home">
+          <span class="logo" aria-hidden="true"></span>
+          <span>EARTHICAN</span>
+        </a>
+
+        <nav class="links" aria-label="Primary navigation">
+          <a href="#mission">Mission</a>
+          <a href="#how">How it works</a>
+          <a href="#get-involved">Get involved</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <a class="btn" href="#contact">Contact Us</a>
+      </div>
+    </header>
+
+    <main id="top" class="wrap">
+      <div class="hero">
+        <div class="hero-grid">
+          <div class="card hero-left">
+            <div class="kicker"><span class="dot" aria-hidden="true"></span> Building connected, caring communities</div>
+            <h1>Helping people show up for the causes that matter.</h1>
+            <p class="lead">
+              We believe strong communities are built when people are actively involved.
+              That’s why we partner with local nonprofits to make it easier for individuals to engage,
+              volunteer, and support causes that matter to them.
+            </p>
+            <div class="hero-actions">
+              <a class="btn" href="#get-involved">See how to get involved</a>
+              <a class="btn ghost" href="#mission">Learn more</a>
+            </div>
+          </div>
+
+          <aside class="card hero-right" aria-label="Highlights">
+            <div class="mini stat">
+              <div class="badge" aria-hidden="true">🤝</div>
+              <div>
+                <h3>Nonprofit partnerships</h3>
+                <p>We work alongside local organizations to help them reach more people and grow their impact.</p>
+              </div>
+            </div>
+            <div class="mini stat">
+              <div class="badge" aria-hidden="true">🌱</div>
+              <div>
+                <h3>Easy ways to engage</h3>
+                <p>Volunteer, donate, and support initiatives—made simple and accessible.</p>
+              </div>
+            </div>
+            <div class="mini stat">
+              <div class="badge" aria-hidden="true">🏘️</div>
+              <div>
+                <h3>Stronger communities</h3>
+                <p>More connection. More care. More people doing meaningful work together.</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <section id="mission">
+        <div class="section-head">
+          <h2>Our mission</h2>
+          <p>
+            By working together, we help organizations grow their impact and create more connected, caring communities.
+          </p>
+        </div>
+
+        <div class="grid3">
+          <div class="tile">
+            <h3>Connect people to purpose</h3>
+            <p>We make it easier for individuals to discover causes and opportunities that fit their interests and availability.</p>
+          </div>
+          <div class="tile">
+            <h3>Support local nonprofits</h3>
+            <p>We partner with nonprofits to increase visibility, strengthen volunteer pipelines, and expand community support.</p>
+          </div>
+          <div class="tile">
+            <h3>Build lasting involvement</h3>
+            <p>We focus on sustained community engagement—not one-off moments—so impact continues to grow.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="how">
+        <div class="section-head">
+          <h2>How it works</h2>
+          <p>
+            EARTHICAN helps nonprofits and community members find each other and collaborate—clearly and quickly.
+          </p>
+        </div>
+
+        <div class="grid3">
+          <div class="tile">
+            <h3>1) Partner</h3>
+            <p>Nonprofits tell us what they need—volunteers, supplies, donations, outreach, or event support.</p>
+          </div>
+          <div class="tile">
+            <h3>2) Share</h3>
+            <p>We help translate those needs into easy-to-join opportunities for community members.</p>
+          </div>
+          <div class="tile">
+            <h3>3) Activate</h3>
+            <p>Individuals get involved in practical ways, and nonprofits grow capacity and impact.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="get-involved">
+        <div class="section-head">
+          <h2>Get involved</h2>
+          <p>Want to volunteer, partner, or support a nonprofit? Send us a note and we’ll connect you.</p>
+        </div>
+
+        <div class="tile">
+          <h3>Ways you can help</h3>
+          <p>
+            • Volunteer your time • Share resources • Offer skills (design, admin, organizing) • Support events • Spread the word
+          </p>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="section-head">
+          <h2>Contact</h2>
+          <p>Use the form below—submitting will open an email to <strong>info@earthican.org</strong>.</p>
+        </div>
+
+        <div class="contact">
+          <div class="tile">
+            <h3>Let’s work together</h3>
+            <p>
+              Contact us to see how you can get involved—whether you’re an individual looking to volunteer
+              or a nonprofit looking to expand your reach.
+            </p>
+            <p style="margin-top:12px; color: var(--muted); font-size:14px;">
+              Prefer email? Write us directly at <strong>info@earthican.org</strong>.
+            </p>
+          </div>
+
+          <form id="contactForm">
+            <div class="form-row">
+              <div>
+                <label for="name">Name</label>
+                <input id="name" name="name" autocomplete="name" required />
+              </div>
+              <div>
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" required />
+              </div>
+            </div>
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required></textarea>
+
+            <button class="btn" type="submit" style="margin-top:14px; width:100%;">
+              Send message
+            </button>
+
+            <div class="hint">
+              This form opens your email app to send the message (no data is stored on the website).
+            </div>
+            <div id="status" class="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </section>
+
+      <div class="footer">
+        © <span id="year"></span> EARTHICAN • <a href="#top">Back to top</a>
+      </div>
+    </main>
+
+    <script>
+      // Smooth anchor scrolling
+      document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener("click", (e) => {
+          const id = a.getAttribute("href");
+          const el = document.querySelector(id);
+          if (!el) return;
+          e.preventDefault();
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+          history.pushState(null, "", id);
+        });
+      });
+
+      // Footer year
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // Contact form -> mailto:info@earthican.org
+      const form = document.getElementById("contactForm");
+      const statusEl = document.getElementById("status");
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const message = document.getElementById("message").value.trim();
+
+        if (!name || !email || !message) {
+          statusEl.textContent = "Please fill out all fields.";
+          return;
+        }
+
+        const subject = `EARTHICAN — Contact Form (${name})`;
+        const body =
+`Name: ${name}
+Email: ${email}
+
+Message:
+${message}
+`;
+
+        const mailto = `mailto:info@earthican.org?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        statusEl.textContent = "Opening your email app…";
+
+        // Open the user's email client
+        window.location.href = mailto;
+      });
+    </script>
+  </body>
+</html>
