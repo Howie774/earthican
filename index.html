@@ -6,28 +6,30 @@
     <title>EARTHICAN</title>
     <meta
       name="description"
-      content="EARTHICAN partners with local nonprofits to make it easier for individuals to engage, volunteer, and support causes that matter—building more connected, caring communities."
+      content="EARTHICAN partners with local nonprofits to make community involvement easier—helping build more connected, caring communities."
     />
 
-    <!-- Open Graph (nice previews when shared) -->
+    <!-- Open Graph -->
     <meta property="og:title" content="EARTHICAN" />
     <meta
       property="og:description"
-      content="Partnering with local nonprofits to help people engage, volunteer, and support causes that matter."
+      content="Partnering with local nonprofits to make it easier for people to get involved in their communities."
     />
     <meta property="og:type" content="website" />
 
     <style>
       :root{
-        --bg: #0b1220;
-        --card: rgba(255,255,255,.06);
-        --card2: rgba(255,255,255,.09);
-        --text: rgba(255,255,255,.92);
-        --muted: rgba(255,255,255,.72);
-        --line: rgba(255,255,255,.14);
-        --accent: #74f3c8;
-        --accent2:#7aa7ff;
-        --shadow: 0 12px 40px rgba(0,0,0,.35);
+        --bg: #ffffff;
+        --bg-soft: #f6f8fb;
+        --card: rgba(255,255,255,1);
+        --card2: rgba(255,255,255,1);
+        --text: rgba(17,24,39,.94);
+        --muted: rgba(55,65,81,.78);
+        --line: rgba(17,24,39,.12);
+        --accent: #1aa37a;
+        --accent2:#2f6fff;
+        --shadow: 0 10px 30px rgba(17,24,39,.10);
+        --shadow2: 0 6px 18px rgba(17,24,39,.08);
         --radius: 22px;
         --max: 1100px;
       }
@@ -42,10 +44,9 @@
         font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
         color: var(--text);
         background:
-          radial-gradient(900px 600px at 15% 10%, rgba(122,167,255,.22), transparent 60%),
-          radial-gradient(900px 600px at 85% 20%, rgba(116,243,200,.18), transparent 55%),
-          radial-gradient(1200px 800px at 50% 100%, rgba(255,255,255,.06), transparent 60%),
-          var(--bg);
+          radial-gradient(900px 600px at 15% 0%, rgba(47,111,255,.08), transparent 55%),
+          radial-gradient(900px 600px at 85% 5%, rgba(26,163,122,.08), transparent 55%),
+          linear-gradient(var(--bg), var(--bg-soft));
         line-height: 1.5;
       }
 
@@ -57,8 +58,8 @@
         position: sticky;
         top: 0;
         z-index: 20;
-        backdrop-filter: blur(12px);
-        background: rgba(11,18,32,.55);
+        backdrop-filter: blur(10px);
+        background: rgba(255,255,255,.75);
         border-bottom: 1px solid var(--line);
       }
       .nav{
@@ -78,11 +79,11 @@
         width: 40px; height: 40px;
         border-radius: 14px;
         background:
-          radial-gradient(circle at 30% 30%, rgba(116,243,200,.95), transparent 55%),
-          radial-gradient(circle at 70% 65%, rgba(122,167,255,.9), transparent 55%),
-          rgba(255,255,255,.08);
-        box-shadow: var(--shadow);
-        border: 1px solid rgba(255,255,255,.18);
+          radial-gradient(circle at 30% 30%, rgba(26,163,122,.95), transparent 55%),
+          radial-gradient(circle at 70% 65%, rgba(47,111,255,.9), transparent 55%),
+          rgba(17,24,39,.04);
+        box-shadow: var(--shadow2);
+        border: 1px solid var(--line);
       }
       .links{
         display:flex;
@@ -97,8 +98,8 @@
       }
       .links a:hover{
         color: var(--text);
-        border-color: rgba(255,255,255,.14);
-        background: rgba(255,255,255,.05);
+        border-color: var(--line);
+        background: rgba(17,24,39,.03);
       }
       .btn{
         display:inline-flex;
@@ -108,9 +109,9 @@
         padding: 12px 16px;
         border-radius: 999px;
         font-weight: 700;
-        border: 1px solid rgba(255,255,255,.14);
-        background: linear-gradient(135deg, rgba(116,243,200,.18), rgba(122,167,255,.15));
-        box-shadow: 0 10px 30px rgba(0,0,0,.25);
+        border: 1px solid var(--line);
+        background: linear-gradient(135deg, rgba(26,163,122,.12), rgba(47,111,255,.10));
+        box-shadow: var(--shadow2);
       }
       .btn:hover{ transform: translateY(-1px); }
       .btn:active{ transform: translateY(0px); }
@@ -128,7 +129,7 @@
       .card{
         border-radius: var(--radius);
         background: var(--card);
-        border: 1px solid rgba(255,255,255,.12);
+        border: 1px solid var(--line);
         box-shadow: var(--shadow);
       }
       .hero-left{ padding: 34px; }
@@ -138,8 +139,8 @@
         align-items:center;
         padding: 8px 12px;
         border-radius: 999px;
-        border: 1px solid rgba(255,255,255,.14);
-        background: rgba(255,255,255,.04);
+        border: 1px solid var(--line);
+        background: rgba(17,24,39,.02);
         color: var(--muted);
         font-weight: 650;
         font-size: 14px;
@@ -147,7 +148,7 @@
       .dot{
         width: 10px; height: 10px; border-radius: 999px;
         background: linear-gradient(135deg, var(--accent), var(--accent2));
-        box-shadow: 0 0 0 6px rgba(116,243,200,.10);
+        box-shadow: 0 0 0 6px rgba(26,163,122,.10);
       }
       h1{
         margin: 14px 0 10px;
@@ -158,7 +159,7 @@
       .lead{
         color: var(--muted);
         font-size: 18px;
-        max-width: 56ch;
+        max-width: 60ch;
       }
       .hero-actions{
         display:flex;
@@ -167,7 +168,7 @@
         margin-top: 18px;
       }
       .ghost{
-        background: rgba(255,255,255,.04);
+        background: rgba(17,24,39,.02);
       }
 
       .hero-right{
@@ -180,7 +181,8 @@
         padding: 18px;
         border-radius: var(--radius);
         background: var(--card2);
-        border: 1px solid rgba(255,255,255,.12);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow2);
       }
       .mini h3{ margin: 0 0 8px; font-size: 16px; }
       .mini p{ margin: 0; color: var(--muted); font-size: 14px; }
@@ -192,13 +194,13 @@
       .badge{
         width: 40px; height: 40px;
         border-radius: 14px;
-        border: 1px solid rgba(255,255,255,.16);
-        background: rgba(255,255,255,.06);
+        border: 1px solid var(--line);
+        background: rgba(17,24,39,.02);
         display:flex;
         align-items:center;
         justify-content:center;
         font-weight: 900;
-        color: rgba(255,255,255,.9);
+        color: rgba(17,24,39,.85);
       }
 
       /* Sections */
@@ -218,7 +220,7 @@
       .section-head p{
         margin:0;
         color: var(--muted);
-        max-width: 62ch;
+        max-width: 66ch;
         font-size: 14px;
       }
 
@@ -231,7 +233,8 @@
         padding: 18px;
         border-radius: var(--radius);
         background: var(--card);
-        border: 1px solid rgba(255,255,255,.12);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow2);
       }
       .tile h3{ margin: 0 0 8px; font-size: 16px; }
       .tile p{ margin: 0; color: var(--muted); font-size: 14px; }
@@ -247,7 +250,8 @@
         padding: 18px;
         border-radius: var(--radius);
         background: var(--card);
-        border: 1px solid rgba(255,255,255,.12);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow2);
       }
       label{
         display:block;
@@ -259,14 +263,14 @@
         width: 100%;
         padding: 12px 12px;
         border-radius: 14px;
-        border: 1px solid rgba(255,255,255,.14);
-        background: rgba(255,255,255,.04);
+        border: 1px solid var(--line);
+        background: rgba(17,24,39,.02);
         color: var(--text);
         outline: none;
       }
       input:focus, textarea:focus{
-        border-color: rgba(116,243,200,.55);
-        box-shadow: 0 0 0 4px rgba(116,243,200,.12);
+        border-color: rgba(47,111,255,.45);
+        box-shadow: 0 0 0 4px rgba(47,111,255,.12);
       }
       textarea{ min-height: 140px; resize: vertical; }
       .form-row{
@@ -286,7 +290,7 @@
       }
       .footer{
         padding: 24px 0 40px;
-        color: rgba(255,255,255,.55);
+        color: rgba(55,65,81,.70);
         font-size: 13px;
         border-top: 1px solid var(--line);
         margin-top: 18px;
@@ -315,7 +319,7 @@
 
         <nav class="links" aria-label="Primary navigation">
           <a href="#mission">Mission</a>
-          <a href="#how">How it works</a>
+          <a href="#what">What we do</a>
           <a href="#get-involved">Get involved</a>
           <a href="#contact">Contact</a>
         </nav>
@@ -328,15 +332,15 @@
       <div class="hero">
         <div class="hero-grid">
           <div class="card hero-left">
-            <div class="kicker"><span class="dot" aria-hidden="true"></span> Building connected, caring communities</div>
-            <h1>Helping people show up for the causes that matter.</h1>
+            <div class="kicker"><span class="dot" aria-hidden="true"></span> Community connection, made simpler</div>
+            <h1>Connecting people and causes.</h1>
             <p class="lead">
-              We believe strong communities are built when people are actively involved.
-              That’s why we partner with local nonprofits to make it easier for individuals to engage,
-              volunteer, and support causes that matter to them.
+              We believe stronger communities come from people getting involved.
+              EARTHICAN partners with local nonprofits to make it easier to take part—whether that means showing up, lending a hand,
+              or supporting work that matters to you.
             </p>
             <div class="hero-actions">
-              <a class="btn" href="#get-involved">See how to get involved</a>
+              <a class="btn" href="#contact">Reach out</a>
               <a class="btn ghost" href="#mission">Learn more</a>
             </div>
           </div>
@@ -345,22 +349,22 @@
             <div class="mini stat">
               <div class="badge" aria-hidden="true">🤝</div>
               <div>
-                <h3>Nonprofit partnerships</h3>
-                <p>We work alongside local organizations to help them reach more people and grow their impact.</p>
+                <h3>Local partnerships</h3>
+                <p>We collaborate with organizations doing good work in their communities.</p>
               </div>
             </div>
             <div class="mini stat">
-              <div class="badge" aria-hidden="true">🌱</div>
+              <div class="badge" aria-hidden="true">🌿</div>
               <div>
-                <h3>Easy ways to engage</h3>
-                <p>Volunteer, donate, and support initiatives—made simple and accessible.</p>
+                <h3>Simple ways to participate</h3>
+                <p>We help make getting involved feel approachable and clear.</p>
               </div>
             </div>
             <div class="mini stat">
               <div class="badge" aria-hidden="true">🏘️</div>
               <div>
-                <h3>Stronger communities</h3>
-                <p>More connection. More care. More people doing meaningful work together.</p>
+                <h3>More connection</h3>
+                <p>Small actions add up to stronger, more caring communities.</p>
               </div>
             </div>
           </aside>
@@ -371,46 +375,46 @@
         <div class="section-head">
           <h2>Our mission</h2>
           <p>
-            By working together, we help organizations grow their impact and create more connected, caring communities.
+            We partner with local nonprofits to support community involvement and help good work reach more people.
           </p>
         </div>
 
         <div class="grid3">
           <div class="tile">
-            <h3>Connect people to purpose</h3>
-            <p>We make it easier for individuals to discover causes and opportunities that fit their interests and availability.</p>
+            <h3>Make involvement easier</h3>
+            <p>We focus on reducing friction so participating feels straightforward and welcoming.</p>
           </div>
           <div class="tile">
-            <h3>Support local nonprofits</h3>
-            <p>We partner with nonprofits to increase visibility, strengthen volunteer pipelines, and expand community support.</p>
+            <h3>Support local efforts</h3>
+            <p>We work alongside nonprofits to help strengthen visibility and community connection.</p>
           </div>
           <div class="tile">
-            <h3>Build lasting involvement</h3>
-            <p>We focus on sustained community engagement—not one-off moments—so impact continues to grow.</p>
+            <h3>Encourage lasting engagement</h3>
+            <p>We care about sustained connection—helping communities stay involved over time.</p>
           </div>
         </div>
       </section>
 
-      <section id="how">
+      <section id="what">
         <div class="section-head">
-          <h2>How it works</h2>
+          <h2>What we do</h2>
           <p>
-            EARTHICAN helps nonprofits and community members find each other and collaborate—clearly and quickly.
+            Our role is simple: listen, connect, and support—so individuals and organizations can work together more easily.
           </p>
         </div>
 
         <div class="grid3">
           <div class="tile">
-            <h3>1) Partner</h3>
-            <p>Nonprofits tell us what they need—volunteers, supplies, donations, outreach, or event support.</p>
+            <h3>Listen</h3>
+            <p>We learn what local organizations are trying to accomplish and what kind of support helps.</p>
           </div>
           <div class="tile">
-            <h3>2) Share</h3>
-            <p>We help translate those needs into easy-to-join opportunities for community members.</p>
+            <h3>Connect</h3>
+            <p>We help match people with opportunities to participate in ways that fit their interests.</p>
           </div>
           <div class="tile">
-            <h3>3) Activate</h3>
-            <p>Individuals get involved in practical ways, and nonprofits grow capacity and impact.</p>
+            <h3>Support</h3>
+            <p>We help remove barriers and keep things moving—so momentum can build.</p>
           </div>
         </div>
       </section>
@@ -418,13 +422,13 @@
       <section id="get-involved">
         <div class="section-head">
           <h2>Get involved</h2>
-          <p>Want to volunteer, partner, or support a nonprofit? Send us a note and we’ll connect you.</p>
+          <p>Interested in volunteering, partnering, or learning more? Send a quick note and we’ll follow up.</p>
         </div>
 
         <div class="tile">
-          <h3>Ways you can help</h3>
+          <h3>Start a conversation</h3>
           <p>
-            • Volunteer your time • Share resources • Offer skills (design, admin, organizing) • Support events • Spread the word
+            Tell us a little about what you’re looking for (or what your organization needs), and we’ll help you take the next step.
           </p>
         </div>
       </section>
@@ -432,15 +436,14 @@
       <section id="contact">
         <div class="section-head">
           <h2>Contact</h2>
-          <p>Use the form below—submitting will open an email to <strong>info@earthican.org</strong>.</p>
+          <p>Submitting this form opens an email to <strong>info@earthican.org</strong>.</p>
         </div>
 
         <div class="contact">
           <div class="tile">
-            <h3>Let’s work together</h3>
+            <h3>Let’s connect</h3>
             <p>
-              Contact us to see how you can get involved—whether you’re an individual looking to volunteer
-              or a nonprofit looking to expand your reach.
+              Contact us to explore how you can get involved or how we might support your organization’s work.
             </p>
             <p style="margin-top:12px; color: var(--muted); font-size:14px;">
               Prefer email? Write us directly at <strong>info@earthican.org</strong>.
@@ -511,7 +514,7 @@
           return;
         }
 
-        const subject = `EARTHICAN — Contact Form (${name})`;
+        const subject = `EARTHICAN — Contact (${name})`;
         const body =
 `Name: ${name}
 Email: ${email}
@@ -522,8 +525,6 @@ ${message}
 
         const mailto = `mailto:info@earthican.org?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         statusEl.textContent = "Opening your email app…";
-
-        // Open the user's email client
         window.location.href = mailto;
       });
     </script>
